@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#101114" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>NightShelf</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">PWA · persönlich kuratiert</p>
+        <h1>NightShelf</h1>
+      </div>
+      <button id="syncBtn" class="ghost-btn">1500+ laden</button>
+    </header>
+
+    <section class="hero-card">
+      <div>
+        <p class="eyebrow">Für Philipp</p>
+        <h2>Abends mit wenig Energie direkt etwas Passendes finden.</h2>
+        <p class="muted">Thriller, Horror, Sci‑Fi, LitRPG, Dark Romance und wissenschaftsnahe Non‑Fiction. Mit persönlichem Rating, Tracking und Online-Suche.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="lowEnergyBtn" class="primary-btn">Heute wenig Energie</button>
+        <button id="continueBtn" class="ghost-btn">Weiterschauen</button>
+      </div>
+      <div class="stats-grid">
+        <div><span id="statCatalog">0</span><small>Titel lokal</small></div>
+        <div><span id="statOwned">0</span><small>Eigene Bücher</small></div>
+        <div><span id="statFinished">0</span><small>Fertig</small></div>
+      </div>
+    </section>
+
+    <section class="search-block">
+      <div class="search-row">
+        <input id="searchInput" type="search" placeholder="Titel, Autor, Genre suchen" />
+        <button id="onlineSearchBtn" class="primary-btn">Online suchen</button>
+      </div>
+      <div class="search-row secondary">
+        <button id="addManualBtn" class="ghost-btn">Eigenes Buch eingeben</button>
+        <button id="refreshRecsBtn" class="ghost-btn">Empfehlungen neu gewichten</button>
+      </div>
+      <p id="statusLine" class="status-line">Startkuratur geladen.</p>
+    </section>
+
+    <nav id="tabs" class="tabs"></nav>
+
+    <main>
+      <section id="spotlight" class="spotlight"></section>
+      <section id="bookGrid" class="book-grid"></section>
+    </main>
+  </div>
+
+  <dialog id="bookDialog" class="book-dialog">
+    <form method="dialog" class="dialog-card">
+      <button class="close-btn" value="cancel">×</button>
+      <div id="dialogContent"></div>
+    </form>
+  </dialog>
+
+  <dialog id="manualDialog" class="book-dialog">
+    <form id="manualForm" class="dialog-card form-card">
+      <button class="close-btn" value="cancel" type="button" id="manualCloseBtn">×</button>
+      <h3>Eigenes Buch hinzufügen</h3>
+      <label>Titel<input required name="title" /></label>
+      <label>Autor<input name="author" /></label>
+      <label>Jahr<input name="year" type="number" min="1980" max="2026" /></label>
+      <label>Genres (Komma getrennt)<input name="genres" placeholder="Thriller, Horror" /></label>
+      <label>Cover-URL<input name="cover" placeholder="optional" /></label>
+      <button class="primary-btn" type="submit">Buch speichern</button>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
